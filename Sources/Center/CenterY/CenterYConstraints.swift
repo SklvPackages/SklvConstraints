@@ -1,0 +1,93 @@
+//
+//  Copyright (c) 2026 Andrew Sokolov
+//
+//  Permission is hereby granted, free of charge, to any person obtaining a copy
+//  of this software and associated documentation files (the "Software"), to deal
+//  in the Software without restriction, including without limitation the rights
+//  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+//  copies of the Software, and to permit persons to whom the Software is
+//  furnished to do so, subject to the following conditions:
+//
+//  The above copyright notice and this permission notice shall be included in all
+//  copies or substantial portions of the Software.
+//
+//  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+//  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+//  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+//  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+//  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+//  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+//  SOFTWARE.
+
+import UIKit
+
+@MainActor
+extension UIView {
+    /// Constrains the center Y anchor of the current view to the center Y anchor of the specified view.
+    ///
+    /// - Parameters:
+    ///   - value: The offset value. The absolute value is used, ensuring a downward (positive) offset from the target's center.
+    ///   - view: The target view to anchor to.
+    ///   - priority: The layout priority. Defaults to `.required`.
+    /// - Returns: The activated `NSLayoutConstraint`.
+    @discardableResult
+    public func centerYAnchor(
+        _ value: CGFloat,
+        toCenterOf view: UIView,
+        priority: UILayoutPriority = .required
+    ) -> NSLayoutConstraint {
+        centerYAnchor
+            .constraint(equalTo: view.centerYAnchor, constant: abs(value))
+            .activate(with: priority)
+    }
+
+    /// Constrains the center Y anchor of the current view to the center Y anchor of the specified view, returning the view itself for chaining.
+    ///
+    /// - Parameters:
+    ///   - value: The offset value.
+    ///   - view: The target view to anchor to.
+    ///   - priority: The layout priority. Defaults to `.required`.
+    /// - Returns: The current `UIView` instance.
+    @discardableResult
+    public func centerY(
+        _ value: CGFloat,
+        toCenterOf view: UIView,
+        priority: UILayoutPriority = .required
+    ) -> UIView {
+        centerYAnchor(value, toCenterOf: view, priority: priority)
+        return self
+    }
+}
+
+@MainActor
+extension UIView {
+    /// Constrains the center Y anchor of the current view to the center Y anchor of its superview.
+    ///
+    /// - Parameters:
+    ///   - value: The offset value.
+    ///   - priority: The layout priority. Defaults to `.required`.
+    /// - Returns: The activated `NSLayoutConstraint`, or `nil` if the view has no superview.
+    @discardableResult
+    public func centerYAnchor(
+        _ value: CGFloat,
+        priority: UILayoutPriority = .required
+    ) -> NSLayoutConstraint? {
+        guard let view = superview else { return nil }
+        return centerYAnchor(value, toCenterOf: view, priority: priority)
+    }
+
+    /// Constrains the center Y anchor of the current view to the center Y anchor of its superview, returning the view itself for chaining.
+    ///
+    /// - Parameters:
+    ///   - value: The offset value.
+    ///   - priority: The layout priority. Defaults to `.required`.
+    /// - Returns: The current `UIView` instance.
+    @discardableResult
+    public func centerY(
+        _ value: CGFloat,
+        priority: UILayoutPriority = .required
+    ) -> UIView {
+        centerYAnchor(value, priority: priority)
+        return self
+    }
+}
